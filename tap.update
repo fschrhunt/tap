@@ -1,0 +1,9 @@
+// tap.update: lets update (github.com/arocomputer/update) keep tap current.
+// Install it once:
+//   curl -fsSL https://get.fschrhunt.com/tap/tap.update -o ~/.config/update/tap.update
+// and run "update service install", or "update ~/.config/update/tap.update" by hand.
+
+update tap
+
+source https://get.fschrhunt.com/tap/
+key ed25519:U/+A0U3E0t7Spr7eZU8viCjljC9xdZl0r8rlHmrXTrI=

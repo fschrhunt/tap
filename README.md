@@ -29,6 +29,12 @@ release for your machine and checks it against the release's checksums:
 curl -fsSL https://get.fschrhunt.com/tap/install.sh | sh
 ```
 
+To keep tap current with [update](https://github.com/arocomputer/update), add its `.update` file:
+
+```sh
+curl -fsSL https://get.fschrhunt.com/tap/tap.update -o ~/.config/update/tap.update
+```
+
 With Homebrew:
 
 ```sh

@@ -118,6 +118,15 @@ jobs:
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: dist/*.tar.gz
+      # tap.release lists the archives' SHA-256s, signed with the key in tap.update,
+      # so update (github.com/arocomputer/update) can install and keep tap current.
+      - name: Sign the release for update
+        uses: arocomputer/update@4954c389e1e51d651bcde2b33cbdf891e9330faa # v0.3.0
+        with:
+          key: ${{ secrets.UPDATE_KEY }}
+          name: tap
+          version: ${{ github.ref_name }}
+          files: dist/tap_${{ github.ref_name }}_*.tar.gz
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -126,7 +135,7 @@ jobs:
         run: |
           awk -v tag="$TAG" '/^## /{on = index($0, "## " tag " ") == 1; next} on' CHANGELOG.md > notes.md
           test -s notes.md
-          gh release create "$TAG" dist/*.tar.gz dist/checksums.txt --verify-tag --title "$TAG" --notes-file notes.md
+          gh release create "$TAG" dist/*.tar.gz dist/checksums.txt tap.release tap.release.sig tap.update --verify-tag --title "$TAG" --notes-file notes.md
 
   # Refreshes the Homebrew formula after publishing the release.
   formula:
