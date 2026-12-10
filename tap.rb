@@ -13,23 +13,23 @@ class Tap < Formula
 
   on_macos do
     on_arm do
-      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.4/tap_v1.0.4_darwin_arm64.tar.gz'
-      sha256 '0b49e7d006685fa54d89c7b62bce9b729252be00e0edb5146c540f62ffb46da3'
+      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.5/tap_v1.0.5_darwin_arm64.tar.gz'
+      sha256 '467e9abf1a3c6260628b27ae3fb1c0bd93ac62ea6a961f789b3b119478b730f5'
     end
     on_intel do
-      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.4/tap_v1.0.4_darwin_amd64.tar.gz'
-      sha256 'e5adc4196ff801eb9a5501d8c8d4cb8065de548e39bcb151babad953afb756e7'
+      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.5/tap_v1.0.5_darwin_amd64.tar.gz'
+      sha256 'fd46a196c968376d3b654150803022189084fdc66eae22c4448960accf62fab2'
     end
   end
 
   on_linux do
     on_arm do
-      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.4/tap_v1.0.4_linux_arm64.tar.gz'
-      sha256 'b609d300002bf9bd94876805068b459791f154c9d48cde6132333d79d7e404bb'
+      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.5/tap_v1.0.5_linux_arm64.tar.gz'
+      sha256 '7e3a17a5b0e009928d302916d0cdeb04cd71f575557ee24cc47f5800d7407315'
     end
     on_intel do
-      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.4/tap_v1.0.4_linux_amd64.tar.gz'
-      sha256 '3ba613b6a9fbcb2ba985343bed8bd23fd7a98af81d19924909c643b63a081e5e'
+      url 'https://github.com/fschrhunt/tap/releases/download/v1.0.5/tap_v1.0.5_linux_amd64.tar.gz'
+      sha256 '3a4e36aced7a33a90316bead82437fa05286e200f2726829f2ac691a75aa2b91'
     end
   end
 
@@ -44,6 +44,6 @@ class Tap < Formula
   end
 
   test do
-    assert_equal 'v1.0.4', shell_output("#{bin}/tap --version").strip
+    assert_equal 'v1.0.5', shell_output("#{bin}/tap --version").strip
   end
 end
