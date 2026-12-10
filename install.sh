@@ -89,6 +89,19 @@ chmod 755 "$dir/.tap.next"
 mv -f "$dir/.tap.next" "$dir/tap"
 echo "Installed $dir/tap"
 
+# Hand future updates to update (github.com/arocomputer/update) when it's
+# installed: this release's tap.update goes in update's folder, pointed at this
+# install. An existing file is the owner's and stays as it is.
+if command -v update >/dev/null 2>&1; then
+  if [ "$(id -u)" = 0 ]; then policies=/etc/update; else policies=${XDG_CONFIG_HOME:-$HOME/.config}/update; fi
+  if [ ! -e "$policies/tap.update" ] && fetch "$releases/download/$version/tap.update" "$work/tap.update" 2>/dev/null; then
+    mkdir -p "$policies"
+    { cat "$work/tap.update"; printf 'path %s/tap\n' "$(cd "$dir" && pwd)"; } > "$policies/tap.update"
+    chmod 644 "$policies/tap.update"
+    echo "update keeps tap current: $policies/tap.update"
+  fi
+fi
+
 case ":$PATH:" in
   *":$dir:"*) ;;
   *) echo "Add $dir to your PATH, for example in ~/.zshrc or ~/.bashrc:"
