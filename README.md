@@ -26,7 +26,7 @@ One binary for macOS or Linux; tap itself needs no Node runtime. The script down
 release for your machine and checks it against the release's checksums:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/tap/main/install.sh | sh
+curl -fsSL https://get.fschrhunt.com/tap/install.sh | sh
 ```
 
 With Homebrew:

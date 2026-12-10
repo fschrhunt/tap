@@ -6,7 +6,7 @@ Release binaries support macOS and Linux on `amd64` (x86-64) and `arm64`.
 ## Install with the script
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/tap/main/install.sh | sh
+curl -fsSL https://get.fschrhunt.com/tap/install.sh | sh
 ```
 
 It downloads the release for this computer, checks it against the release's `checksums.txt`,
@@ -14,8 +14,8 @@ and installs into `~/.local/bin`. Run it again to update. It takes `--version vX
 one release and `--dir DIR` for another folder. Pass options to the piped script with `sh -s --`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/tap/main/install.sh | sh -s -- --version vX.Y.Z
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/tap/main/install.sh | sh -s -- --dir "$HOME/bin"
+curl -fsSL https://get.fschrhunt.com/tap/install.sh | sh -s -- --version vX.Y.Z
+curl -fsSL https://get.fschrhunt.com/tap/install.sh | sh -s -- --dir "$HOME/bin"
 ```
 
 Replace `vX.Y.Z` with an existing release tag. Make sure the install directory is on your
