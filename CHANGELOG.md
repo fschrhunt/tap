@@ -3,13 +3,16 @@
 Written by each release, newest first; the same notes are on
 [GitHub Releases](https://github.com/fschrhunt/tap/releases).
 
-## Unreleased
+## v1.0.5 · 2026-12-10
 
 - Remote connection failures now name the endpoint and preserve the underlying cause, so an
   unresolvable host is distinguishable from a rejected connection.
 - A selected remote reloads its profile and retries once after a failed connection, so a
   renamed host or an edited URL no longer requires restarting the agent's MCP process.
 - The `tap search` summary now reads "preview the tool search your agent gets".
+
+- Releases are signed for [update](https://github.com/arocomputer/update) and served from
+  get.fschrhunt.com/tap. When update is installed, install.sh sets it up to keep tap current.
 
 ## v1.0.4 · 2026-11-02
 
